@@ -1,7 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  reactStrictMode: true,
-  swcMinify: true,
+  // The page drives a single imperative Three.js/GSAP world (ported from the
+  // reference site). Strict-mode double mounting in dev would build it twice.
+  reactStrictMode: false,
   images: {
     unoptimized: true,
   },

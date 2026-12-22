@@ -32,11 +32,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# scratch references
-gustavo_index.css
-gustavo_index.js
+# local reference copy of the inspiration site (not shipped)
+/reference/
 Main_Resume.txt
 Quant_Resume.txt
-analyze_site.py
 
-.vercel
