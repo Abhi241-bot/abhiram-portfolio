@@ -245,6 +245,13 @@ export const TAG_COLORS: Record<string, string> = {
   GLSL: "#5586a4",
   Segmentation: "#1a950e",
   Research: "#c2c2c2",
+  XGBoost: "#f58025",
+  Evidently: "#7b61ff",
+  Chroma: "#f5a623",
+  Gradio: "#fb923c",
+  NumPy: "#4dabcf",
+  yfinance: "#7e1fff",
+  pytest: "#0a9edc",
 };
 
 export interface ProjectLink {
@@ -295,12 +302,12 @@ export const PROJECTS: Project[] = [
   {
     id: "mlops",
     title: "Real-Time MLOps Fraud Detection",
-    summary: "Real-time fraud scoring with drift-triggered retraining and gated model promotion",
-    tags: ["Python", "MLflow", "FastAPI", "Docker", "CI/CD"],
+    summary: "Real-time fraud API with drift monitoring, auto-retraining and a promote-only-if-better gate",
+    tags: ["Python", "XGBoost", "MLflow", "FastAPI", "Evidently", "Docker"],
     metric: "PR-AUC 0.77",
     visual: "drift",
     fullDesc:
-      "An end-to-end production system that serves real-time fraud predictions at test PR-AUC 0.77 (precision 0.87 / recall 0.75) on a ~0.17%-positive dataset, handling imbalance with scale_pos_weight rather than naive resampling.<br><br><div class='ul-title'>About the Project:</div><ul class='ul-description'><li>Evidently drift detection triggers automated retraining</li><li>An MLflow-registry promotion gate promotes the challenger only if it beats the incumbent on the same current data</li><li>The FastAPI service hot-reloads the new model version with zero downtime</li><li>Full stack (API + MLflow + monitoring) runs from a clean clone with <code>docker compose up</code>; ruff + pytest CI via GitHub Actions</li></ul>",
+      "An end-to-end production ML system that owns a model in production: it serves real-time credit-card fraud predictions, monitors incoming data for drift and closes the loop. Detected drift triggers a retrain, the challenger is promoted only if it beats the production model, and the API picks up the new version, all from a single <code>docker compose up</code>.<br><div class='ul-title'>Results (imbalance-aware):</div><ul class='ul-description'><li>Test PR-AUC 0.767 (ROC-AUC 0.977, precision 0.867, recall 0.750) on 284,807 transactions with ~0.17% fraud; accuracy is never reported</li><li>Imbalance handled with XGBoost <code>scale_pos_weight</code> (≈542) rather than naive SMOTE</li><li>After a drift event the incumbent drops to PR-AUC 0.457 on current data while the retrained challenger scores 0.769, so promotion is earned; with no real improvement the gate keeps Production</li></ul><br><div class='ul-title'>How it works:</div><ul class='ul-description'><li>XGBoost + scikit-learn pipeline with feature engineering inside the pipeline for train/serve parity</li><li>MLflow tracking and model registry; the promotion gate re-scores incumbent and challenger on the same current data</li><li>FastAPI <code>/predict</code> with a <code>/reload</code> hot-swap, and an Evidently drift dashboard that flips to “drift detected”</li><li>Docker Compose stack (API, MLflow, monitor) and GitHub Actions for ruff + pytest CI and scheduled retrain-and-promote</li></ul>",
     links: [
       { href: "https://github.com/Abhi241-bot/Datascience1", kind: "repo" },
       { href: "https://huggingface.co/spaces/abhiram3000/fraud-detection-realtime", kind: "live" },
@@ -309,12 +316,12 @@ export const PROJECTS: Project[] = [
   {
     id: "agents",
     title: "Multi-Agent Financial Analyst",
-    summary: "LangGraph planner → researcher → analyst agents with a QLoRA fine-tuned Text-to-SQL tool",
-    tags: ["Python", "LangGraph", "QLoRA", "RAGAS"],
+    summary: "LangGraph planner → researcher → analyst agents with a QLoRA Text-to-SQL tool, guardrails and human review",
+    tags: ["Python", "LangGraph", "QLoRA", "Chroma", "RAGAS", "Gradio"],
     metric: "SQL acc 49.0% → 54.5%",
     visual: "agents",
     fullDesc:
-      "An autonomous LangGraph multi-agent system (planner → researcher → analyst) that plans a task, routes across tools (10-K retrieval, web search, Text-to-SQL) and produces a cited analytical report from real SEC EDGAR data.<br><br><div class='ul-title'>Key Features:</div><ul class='ul-description'><li>QLoRA (4-bit, r=16) fine-tune on Spider lifted Text-to-SQL execution accuracy from 49.0% to 54.5% (+11% rel.) on 200 held-out queries</li><li>Input/output guardrails: prompt-injection, PII and read-only SQL</li><li>Human-in-the-loop checkpoint before final reports</li><li>RAGAS + DeepEval evaluation harness with LangSmith tracing for every run</li></ul>",
+      "An autonomous multi-agent analyst for real public companies. A LangGraph agent plans the task, calls tools (10-K retrieval, web search and a QLoRA fine-tuned Text-to-SQL model), passes input and output guardrails, pauses at a human-in-the-loop checkpoint and writes a cited analytical report from real SEC EDGAR data.<br><div class='ul-title'>Key Results:</div><ul class='ul-description'><li>QLoRA fine-tune (4-bit Llama-3.1-8B, LoRA r=16) on Spider raised execution accuracy from 49.0% to 54.5% (+11% rel.) and runnable SQL from 77.5% to 81.0% on 200 held-out questions</li><li>Every run is scored by a RAGAS + DeepEval harness on a golden set (citation correctness 0.96) and traced in LangSmith</li></ul><br><div class='ul-title'>Architecture:</div><ul class='ul-description'><li>Planner → researcher → analyst graph with typed state and a checkpointer that makes the human-review pause/resume possible</li><li>Tools: Chroma semantic search over 10-K filings, web search, and read-only SQL over a real SEC XBRL financials database</li><li>Guardrails for prompt injection, PII, read-only SQL and hallucinated citations</li><li>Groq-hosted Llama 3.1 orchestrator with a Gradio app on Hugging Face Spaces</li></ul>",
     links: [
       { href: "https://github.com/Abhi241-bot/Datascience2", kind: "repo" },
       { href: "https://huggingface.co/spaces/abhiram3000/multi-agent-analyst", kind: "live" },
@@ -323,12 +330,12 @@ export const PROJECTS: Project[] = [
   {
     id: "causal",
     title: "Causal Inference & A/B Platform",
-    summary: "Self-serve experiment checks, CUPED and causal estimators with a ship / don't-ship verdict",
+    summary: "Self-serve A/B and causal analysis (CUPED, DiD, PSM, causal forests) with a ship / don't-ship verdict",
     tags: ["Python", "DoWhy", "EconML", "statsmodels", "Streamlit"],
     metric: "naive 11.0 vs PSM 1.6",
     visual: "ab",
     fullDesc:
-      "A self-serve platform that runs A/B design checks (power, sample-ratio mismatch), frequentist analysis with CUPED variance reduction, and causal methods (difference-in-differences, propensity-score matching, causal forests).<br><br><div class='ul-title'>Highlights:</div><ul class='ul-description'><li>On confounded data the naive A/B estimate overstated the true effect 5× (11.0 vs 2.0); propensity-score matching recovered it (1.6)</li><li>Every method is unit-tested against a known simulated ground-truth effect</li><li>Outputs a plain-English ship / don’t-ship verdict combining significance, effect size and sample adequacy</li></ul>",
+      "A self-serve experimentation platform that flags broken randomization and recovers true effects with causal methods. Upload or simulate experiment data, walk through design checks, A/B analysis and causal analysis, and get a plain-English ship / don’t-ship verdict with effect sizes and confidence intervals.<br><div class='ul-title'>Highlights:</div><ul class='ul-description'><li>On confounded observational data the naive A/B estimate was 11.0 against a true effect of 2.0 (5× too high); DoWhy propensity-score matching recovered 1.6</li><li>Every method is unit-tested to recover a known simulated ground-truth effect</li></ul><br><div class='ul-title'>Methods:</div><ul class='ul-description'><li>Power and sample-size planning, plus a sample-ratio-mismatch guardrail</li><li>Welch t-test and two-proportion z-test with CUPED variance reduction</li><li>Difference-in-differences, propensity-score matching (DoWhy) and causal forests for heterogeneous effects (EconML)</li><li>A verdict engine combining significance, practical effect size, sample adequacy and SRM</li></ul>",
     links: [
       { href: "https://github.com/Abhi241-bot/Datascience3", kind: "repo" },
       { href: "https://datascience3-kcveuawt3683cwsstu8qbt.streamlit.app/", kind: "live" },
@@ -337,34 +344,34 @@ export const PROJECTS: Project[] = [
   {
     id: "pairs",
     title: "Statistical Arbitrage: NSE Pairs",
-    summary: "Cost-aware TCS/INFY cointegration strategy with walk-forward validation",
-    tags: ["Python", "statsmodels"],
+    summary: "Cost-aware TCS/INFY cointegration strategy, stress-tested with Kalman, walk-forward and cost sweeps",
+    tags: ["Python", "statsmodels", "pandas", "pytest"],
     metric: "Sharpe 0.97 → -0.72 OOS",
     visual: "pairs",
     fullDesc:
-      "A cost-aware pairs strategy on TCS/INFY selected by Engle–Granger cointegration (p = 0.0002, Bonferroni-cleared) with ADF and Johansen confirmation. Hedge ratio and spread parameters were estimated on the training window only and frozen, with a one-bar signal lag and 25bps round-trip costs.<br><br><div class='ul-title'>Honest Results:</div><ul class='ul-description'><li>In-sample Sharpe 0.97 decaying to −0.72 out-of-sample</li><li>Diagnosed via rolling cointegration, a Kalman-filter time-varying hedge ratio and 9-fold walk-forward validation</li><li>Cost-sensitivity sweep proved a signal failure, not a cost artifact (loss persists at 0bps)</li><li>27-test pytest suite enforcing look-ahead invariants</li></ul>",
+      "A backtested, cost-aware pairs-trading strategy on NSE equities, built to show statistical discipline rather than chase a headline return. TCS/INFY was chosen from 7 economically motivated same-sector pairs by Engle–Granger cointegration (p = 0.00018, clearing a Bonferroni bar), confirmed by ADF and Johansen tests, with a ~22-day mean-reversion half-life.<br><div class='ul-title'>Honest Results:</div><ul class='ul-description'><li>Hedge ratio (β = 1.62) and spread mean/std estimated on 2018–2022 training data and frozen; positions lagged one bar; 25 bps round-trip costs</li><li>Net Sharpe 0.97 in-sample decayed to −0.72 out-of-sample (2022-11 → 2024-12) as the spread re-rated</li><li>Even at zero cost the test period loses 3.94%: a signal failure, not a cost artifact</li></ul><br><div class='ul-title'>Diagnostics:</div><ul class='ul-description'><li>Rolling cointegration: the hedge ratio drifted from ~1.57 to ~1.27 and the p-value roughly doubled</li><li>A Kalman-filter dynamic hedge ratio took no test trades, returning 0% instead of −4.65%</li><li>9-fold walk-forward validation puts the aggregate out-of-sample Sharpe near zero (≈ −0.05)</li><li>27-test pytest suite enforcing look-ahead and cost invariants</li></ul>",
     links: [{ href: "https://github.com/Abhi241-bot/Quantfin1", kind: "repo" }],
   },
   {
     id: "options",
     title: "Options Pricing & IV Surface",
-    summary: "Black-Scholes, CRR and Monte Carlo pricers plus a real SPY implied-volatility skew",
-    tags: ["Python", "SciPy"],
+    summary: "Black-Scholes, CRR and Monte Carlo pricers, a real SPY volatility skew and a delta-hedging study",
+    tags: ["Python", "NumPy", "SciPy", "yfinance"],
     metric: "skew +9.6% → +5.1%",
     visual: "options",
     fullDesc:
-      "Black–Scholes (with full Greeks), a CRR binomial tree and Monte Carlo pricers that agree to within MC error, a three-way agreement used as the correctness proof and validated with put-call parity and finite-difference Greeks.<br><br><div class='ul-title'>About the Project:</div><ul class='ul-description'><li>Backed implied volatilities out of a real SPY option chain with a Brent root-finder</li><li>Documented the downward equity skew (+9.6% at 7d → +5.1% at 88d) and term structure</li><li>Delta-hedging simulation: hedging-error std scales as 1/√n and turns negative under transaction costs</li></ul>",
+      "A from-scratch options-pricing library with full Greeks, plus an empirical study that backs implied volatilities out of a real SPY option chain and a delta-hedging simulation that measures hedging error.<br><div class='ul-title'>Pricing Engine:</div><ul class='ul-description'><li>Black–Scholes, a CRR binomial tree (European and American) and Monte Carlo with antithetic variates agree to within Monte Carlo error (call 10.4506 / 10.4496 / 10.4365), the three-way correctness proof</li><li>Validated by exact put-call parity, finite-difference Greeks matching to 6 dp and round-trip implied-vol recovery</li></ul><br><div class='ul-title'>Findings:</div><ul class='ul-description'><li>Implied vols from a real SPY chain, via a Brent root-finder, show a downward skew at every expiry: +9.56% at 7 days easing to +5.11% at 88 days, with an upward-sloping ATM term structure</li><li>Delta-hedging error std falls as 1/√n with rebalancing (6.12 → 0.43); 5 bps costs push mean P&L negative, worsening with frequency</li></ul>",
     links: [{ href: "https://github.com/Abhi241-bot/Quantfin2", kind: "repo" }],
   },
   {
     id: "factors",
     title: "Multi-Factor Long-Short (Nifty 100)",
-    summary: "Momentum, low-vol and value z-scores in a dollar-neutral book, with a full attribution teardown",
-    tags: ["Python", "pandas"],
+    summary: "Momentum, low-vol and value long-short book on the Nifty 100, beta-hedged and fully attributed",
+    tags: ["Python", "pandas", "NumPy", "yfinance"],
     metric: "alpha +3.1% → +0.7%",
     visual: "factors",
     fullDesc:
-      "Momentum, low-volatility and value factors built as point-in-time cross-sectional z-scores, ranked into a dollar-neutral long-short book and rebalanced monthly with turnover-based costs and a one-period signal lag.<br><br><div class='ul-title'>About the Project:</div><ul class='ul-description'><li>Reported a negative net result honestly</li><li>A point-in-time beta hedge showed the apparent +3.1% static alpha collapse to +0.7% once market exposure was removed</li><li>Full per-factor attribution, alpha/beta/IR vs. benchmark and Information-Coefficient decay</li><li>Survivorship-bias and fundamentals-lag limitations disclosed</li></ul>",
+      "A systematic, monthly-rebalanced long-short strategy on a Nifty 100 universe (98 names, 2017–2024). Momentum, low-volatility and value-proxy factors are built as point-in-time cross-sectional z-scores; the top and bottom quintiles form a dollar-neutral book, backtested net of 10 bps-per-side costs against Nifty 100 buy-and-hold.<br><div class='ul-title'>Honest Results:</div><ul class='ul-description'><li>The composite returned −8.1% a year (Sharpe −0.32) against the benchmark’s +13.8%, reported as is</li><li>A static regression showed +3.1% alpha with a −0.66 beta: the low-vol leg made the book short beta in a bull market</li><li>A point-in-time beta hedge cut beta to −0.11 and max drawdown from −61% to −46%, revealing the residual alpha was only +0.7%</li></ul><br><div class='ul-title'>Analysis:</div><ul class='ul-description'><li>Per-factor attribution: momentum was the only profitable leg (Sharpe 0.23, alpha +6.9%)</li><li>Rolling-Sharpe regimes and Information-Coefficient decay (momentum peaks at ~3–4 months)</li><li>Survivorship bias and the price-based value proxy disclosed as limitations</li></ul>",
     links: [{ href: "https://github.com/Abhi241-bot/Quantfin3", kind: "repo" }],
   },
   {
