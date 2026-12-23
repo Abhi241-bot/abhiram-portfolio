@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://abhiramboini.dev/sitemap.xml",
+    sitemap: "https://abhiramboini.vercel.app/sitemap.xml",
   };
 }

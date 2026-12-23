@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://abhiramboini.dev",
+    url: "https://abhiramboini.vercel.app",
     title: "Abhiram Boini | Data Scientist & AI Engineer",
     description: "Production ML systems, LLM agents and quantitative finance research by Abhiram Boini.",
     siteName: "Abhiram Boini Portfolio",
