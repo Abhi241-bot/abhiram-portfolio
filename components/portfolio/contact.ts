@@ -73,7 +73,28 @@ export function initContactForm(): () => void {
     busy();
     try {
       const emailjs = (await import("@emailjs/browser")).default;
-      await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form, { publicKey: PUBLIC_KEY });
+      const name = String(data.get("from_name") ?? "");
+      const email = String(data.get("email_id") ?? "");
+      const message = String(data.get("message") ?? "");
+      // Both naming styles, so EmailJS's stock "Contact Us" / "Auto-Reply"
+      // templates ({{name}}, {{email}}, {{title}}, {{time}}) and custom ones
+      // ({{from_name}}, {{email_id}}) all get filled.
+      await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        {
+          name,
+          email,
+          message,
+          title: "Portfolio contact",
+          time: new Date().toLocaleString(),
+          from_name: name,
+          email_id: email,
+          reply_to: email,
+          contact_number: (form.elements.namedItem("contact_number") as HTMLInputElement).value,
+        },
+        { publicKey: PUBLIC_KEY },
+      );
       finish(true);
     } catch {
       finish(false);
