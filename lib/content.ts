@@ -13,9 +13,8 @@ export const PROFILE = {
   heroTagline: "| DATA SCIENCE & AI ENGINEER |",
   email: "abhiram04122006@gmail.com",
   github: "https://github.com/Abhi241-bot",
-  // TODO: confirm the exact LinkedIn and Kaggle profile URLs.
-  linkedin: "https://www.linkedin.com/in/abhiram-boini",
-  kaggle: "https://www.kaggle.com/abhiramboini",
+  linkedin: "https://www.linkedin.com/in/abhiram-boini-208828334",
+  kaggle: "https://www.kaggle.com/boiniabhiram",
   resumeMl: "/resumes/Abhiram_Boini_ML_Resume.pdf",
   resumeQuant: "/resumes/Abhiram_Boini_Quant_Resume.pdf",
   music: {
