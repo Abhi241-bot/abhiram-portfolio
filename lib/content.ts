@@ -301,8 +301,10 @@ export const PROJECTS: Project[] = [
     visual: "drift",
     fullDesc:
       "An end-to-end production system that serves real-time fraud predictions at test PR-AUC 0.77 (precision 0.87 / recall 0.75) on a ~0.17%-positive dataset, handling imbalance with scale_pos_weight rather than naive resampling.<br><br><div class='ul-title'>About the Project:</div><ul class='ul-description'><li>Evidently drift detection triggers automated retraining</li><li>An MLflow-registry promotion gate promotes the challenger only if it beats the incumbent on the same current data</li><li>The FastAPI service hot-reloads the new model version with zero downtime</li><li>Full stack (API + MLflow + monitoring) runs from a clean clone with <code>docker compose up</code>; ruff + pytest CI via GitHub Actions</li></ul>",
-    // TODO: add the live demo + repository URLs.
-    links: [{ href: "https://github.com/Abhi241-bot", kind: "repo" }],
+    links: [
+      { href: "https://github.com/Abhi241-bot/Datascience1", kind: "repo" },
+      { href: "https://huggingface.co/spaces/abhiram3000/fraud-detection-realtime", kind: "live" },
+    ],
   },
   {
     id: "agents",
@@ -313,7 +315,10 @@ export const PROJECTS: Project[] = [
     visual: "agents",
     fullDesc:
       "An autonomous LangGraph multi-agent system (planner → researcher → analyst) that plans a task, routes across tools (10-K retrieval, web search, Text-to-SQL) and produces a cited analytical report from real SEC EDGAR data.<br><br><div class='ul-title'>Key Features:</div><ul class='ul-description'><li>QLoRA (4-bit, r=16) fine-tune on Spider lifted Text-to-SQL execution accuracy from 49.0% to 54.5% (+11% rel.) on 200 held-out queries</li><li>Input/output guardrails: prompt-injection, PII and read-only SQL</li><li>Human-in-the-loop checkpoint before final reports</li><li>RAGAS + DeepEval evaluation harness with LangSmith tracing for every run</li></ul>",
-    links: [{ href: "https://github.com/Abhi241-bot", kind: "repo" }],
+    links: [
+      { href: "https://github.com/Abhi241-bot/Datascience2", kind: "repo" },
+      { href: "https://huggingface.co/spaces/abhiram3000/multi-agent-analyst", kind: "live" },
+    ],
   },
   {
     id: "causal",
@@ -324,7 +329,10 @@ export const PROJECTS: Project[] = [
     visual: "ab",
     fullDesc:
       "A self-serve platform that runs A/B design checks (power, sample-ratio mismatch), frequentist analysis with CUPED variance reduction, and causal methods (difference-in-differences, propensity-score matching, causal forests).<br><br><div class='ul-title'>Highlights:</div><ul class='ul-description'><li>On confounded data the naive A/B estimate overstated the true effect 5× (11.0 vs 2.0); propensity-score matching recovered it (1.6)</li><li>Every method is unit-tested against a known simulated ground-truth effect</li><li>Outputs a plain-English ship / don’t-ship verdict combining significance, effect size and sample adequacy</li></ul>",
-    links: [{ href: "https://github.com/Abhi241-bot", kind: "repo" }],
+    links: [
+      { href: "https://github.com/Abhi241-bot/Datascience3", kind: "repo" },
+      { href: "https://datascience3-kcveuawt3683cwsstu8qbt.streamlit.app/", kind: "live" },
+    ],
   },
   {
     id: "pairs",
